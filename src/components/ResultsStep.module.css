@@ -1,0 +1,321 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: 900px;
+    margin: 0 auto;
+    animation: slideUp var(--transition-slow) forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Confetti */
+.confettiContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confetti 4s ease-in-out forwards;
+}
+
+.header {
+    text-align: center;
+}
+
+.celebrationEmoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: var(--space-md);
+    animation: bounce 1s infinite;
+}
+
+.title {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent-light), var(--color-secondary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--text-secondary);
+}
+
+/* Match Info */
+.matchInfo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.matchBadge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}
+
+.matchBadge.batting {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.matchBadge.bowling {
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light));
+    color: white;
+}
+
+.matchIcon {
+    font-size: 1.2rem;
+}
+
+.vsText {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    color: var(--color-accent);
+}
+
+/* Teams Container */
+.teamsContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+}
+
+.teamCard {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    transition: all var(--transition-normal);
+}
+
+.teamCard.teamA {
+    border-color: var(--team-a-primary);
+    background: var(--team-a-bg);
+}
+
+.teamCard.teamB {
+    border-color: var(--team-b-primary);
+    background: var(--team-b-bg);
+}
+
+.teamHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.teamEmoji {
+    font-size: 1.5rem;
+}
+
+.teamName {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    flex: 1;
+}
+
+.battingBadge,
+.bowlingBadge {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.battingBadge {
+    background: var(--color-primary);
+    color: white;
+}
+
+.bowlingBadge {
+    background: var(--color-secondary);
+    color: white;
+}
+
+.captainRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-md);
+}
+
+.captainCrown {
+    font-size: 1.5rem;
+}
+
+.captainName {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+.captainLabel {
+    font-size: var(--font-size-xs);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(245, 158, 11, 0.2);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+.playerList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.playerItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-md);
+    color: var(--text-primary);
+}
+
+.playerBullet {
+    color: var(--text-muted);
+}
+
+.teamFooter {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+}
+
+.playerCount {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+/* Toss Summary */
+.tossSummary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+}
+
+.tossIcon {
+    font-size: 1.5rem;
+}
+
+.tossText {
+    font-size: var(--font-size-md);
+    color: var(--text-secondary);
+}
+
+.tossText strong {
+    color: var(--text-primary);
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.copyButton,
+.restartButton {
+    padding: var(--space-md) var(--space-2xl);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.copyButton {
+    background: var(--glass-bg);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.copyButton:hover {
+    background: rgba(16, 185, 129, 0.1);
+    transform: translateY(-2px);
+}
+
+.restartButton {
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light));
+    border: none;
+    color: white;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.restartButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    .title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .teamsContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .matchInfo {
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .copyButton,
+    .restartButton {
+        width: 100%;
+        text-align: center;
+    }
+}

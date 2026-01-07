@@ -1,0 +1,395 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: 700px;
+    margin: 0 auto;
+    animation: slideUp var(--transition-slow) forwards;
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(135deg, var(--color-accent-light), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+}
+
+.callSection {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    animation: fadeIn var(--transition-normal) forwards;
+}
+
+.sectionTitle {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    margin-bottom: var(--space-lg);
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.captainButtons {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.captainBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-xl);
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    min-width: 140px;
+}
+
+.captainBtn:hover {
+    transform: translateY(-4px);
+}
+
+.captainBtn.teamA:hover,
+.captainBtn.teamA.selected {
+    border-color: var(--team-a-primary);
+    background: var(--team-a-bg);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.captainBtn.teamB:hover,
+.captainBtn.teamB.selected {
+    border-color: var(--team-b-primary);
+    background: var(--team-b-bg);
+    box-shadow: var(--shadow-glow-red);
+}
+
+.captainEmoji {
+    font-size: 2rem;
+}
+
+.teamLabel {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.callButtons {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+.callBtn {
+    padding: var(--space-md) var(--space-2xl);
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.callBtn:hover {
+    border-color: var(--color-accent);
+    background: rgba(245, 158, 11, 0.1);
+    transform: translateY(-4px);
+}
+
+.callBtn.selected {
+    border-color: var(--color-accent);
+    background: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+.coinArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+}
+
+.coin {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffd700, #daa520);
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+}
+
+.coin.flipping {
+    animation: coinFlip 2s ease-in-out forwards;
+}
+
+.coinEmoji {
+    font-size: 4rem;
+}
+
+.flipButton {
+    padding: var(--space-md) var(--space-2xl);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+    border: none;
+    border-radius: var(--radius-full);
+    color: white;
+    font-family: var(--font-family);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+}
+
+.flipButton:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.5);
+}
+
+.flipButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.winnerSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    animation: scaleIn var(--transition-normal) forwards;
+}
+
+.winnerCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xl);
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    text-align: center;
+}
+
+.winnerCard.teamA {
+    border-color: var(--team-a-primary);
+    background: var(--team-a-bg);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.winnerCard.teamB {
+    border-color: var(--team-b-primary);
+    background: var(--team-b-bg);
+    box-shadow: var(--shadow-glow-red);
+}
+
+.winnerEmoji {
+    font-size: 2.5rem;
+    animation: bounce 1s infinite;
+}
+
+.winnerTitle {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.winnerName {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.winnerTeam {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.decisionSection {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    animation: slideUp var(--transition-normal) forwards;
+}
+
+.decisionButtons {
+    display: flex;
+    gap: var(--space-lg);
+    justify-content: center;
+}
+
+.decisionBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xl) var(--space-2xl);
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.decisionBtn:hover {
+    transform: translateY(-4px);
+}
+
+.batBtn:hover {
+    border-color: var(--color-primary);
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow: var(--shadow-glow);
+}
+
+.bowlBtn:hover {
+    border-color: var(--color-secondary);
+    background: rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.decisionIcon {
+    font-size: 2.5rem;
+}
+
+.decisionResult {
+    background: var(--glass-bg);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    text-align: center;
+    animation: scaleIn var(--transition-normal) forwards;
+}
+
+.decisionText {
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+}
+
+.batText {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.bowlText {
+    color: var(--color-secondary-light);
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.backButton,
+.proceedButton {
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.backButton {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+}
+
+.backButton:hover:not(:disabled) {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.backButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.proceedButton {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    color: white;
+    box-shadow: var(--shadow-glow);
+    animation: glowPulse 2s infinite;
+}
+
+.proceedButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    .title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .captainButtons,
+    .callButtons,
+    .decisionButtons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .captainBtn,
+    .callBtn,
+    .decisionBtn {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .coin {
+        width: 100px;
+        height: 100px;
+    }
+
+    .coinEmoji {
+        font-size: 3rem;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .backButton,
+    .proceedButton {
+        width: 100%;
+        text-align: center;
+    }
+}

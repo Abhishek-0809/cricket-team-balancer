@@ -1,0 +1,519 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: slideUp var(--transition-slow) forwards;
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+}
+
+/* Turn Indicator */
+.turnIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+}
+
+.turnCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-xl);
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.turnCard.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.turnCard.active.teamA {
+    border-color: var(--team-a-primary);
+    background: var(--team-a-bg);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.turnCard.active.teamB {
+    border-color: var(--team-b-primary);
+    background: var(--team-b-bg);
+    box-shadow: var(--shadow-glow-red);
+}
+
+.turnEmoji {
+    font-size: 1.5rem;
+}
+
+.turnCard.active .turnEmoji {
+    animation: bounce 1s infinite;
+}
+
+.turnCaptain {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.turnLabel {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.turnVs {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    color: var(--color-accent);
+}
+
+/* Last Pick Banner */
+.lastPickBanner {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    text-align: center;
+    animation: slideDown var(--transition-normal) forwards;
+}
+
+.lastPickText {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.pickedName {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.otherName {
+    color: var(--color-secondary-light);
+    font-weight: 600;
+}
+
+/* Auto Assign Banner */
+.autoAssignBanner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    animation: slideDown var(--transition-normal) forwards;
+}
+
+.autoAssignIcon {
+    font-size: 1.2rem;
+}
+
+.autoAssignText {
+    color: var(--color-secondary-light);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+/* No Pairs Message */
+.noPairs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3xl);
+    text-align: center;
+}
+
+.noPairsIcon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    animation: bounce 1s infinite;
+}
+
+.noPairs p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-md);
+}
+
+/* Main Content */
+.mainContent {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--space-xl);
+}
+
+/* Pairs Area */
+.pairsArea {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+}
+
+.sectionTitle {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-lg);
+    color: var(--text-primary);
+}
+
+.pairsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-lg);
+}
+
+/* Pair Card */
+.pairCard {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    transition: all var(--transition-normal);
+}
+
+.pairCard:not(.resolved):hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.pairCard.resolved {
+    opacity: 0.7;
+}
+
+.pairHeader {
+    text-align: center;
+    margin-bottom: var(--space-md);
+}
+
+.pairLabel {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.chitsContainer {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+/* Chit Card (with 3D flip) */
+.chit {
+    width: 110px;
+    height: 140px;
+    perspective: 1000px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.chit:disabled {
+    cursor: not-allowed;
+}
+
+.chit:not(:disabled):hover .chitInner {
+    transform: rotateY(10deg);
+}
+
+.chitInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.chit.flipping .chitInner {
+    animation: flip 0.8s forwards;
+}
+
+.chit.revealed .chitInner {
+    transform: rotateY(180deg);
+}
+
+.chitFront,
+.chitBack {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.chitFront {
+    background: linear-gradient(145deg, #2d3748, #1a202c);
+    border: 2px solid var(--glass-border);
+    box-shadow: var(--shadow-md);
+}
+
+.chit:not(:disabled):hover .chitFront {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.chitIcon {
+    font-size: 2.5rem;
+}
+
+.chitLabel {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.chitBack {
+    background: linear-gradient(145deg, var(--color-primary-dark), var(--color-primary));
+    border: 2px solid var(--color-primary);
+    transform: rotateY(180deg);
+    padding: var(--space-sm);
+}
+
+.chit.picked .chitBack {
+    box-shadow: var(--shadow-glow);
+}
+
+.revealedName {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: white;
+    word-break: break-word;
+}
+
+.assignedTeam {
+    font-size: var(--font-size-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.assignedTeam.teamA {
+    background: var(--team-a-primary);
+    color: white;
+}
+
+.assignedTeam.teamB {
+    background: var(--team-b-primary);
+    color: white;
+}
+
+/* Teams Preview */
+.teamsPreview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.teamPreviewCard {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    transition: all var(--transition-normal);
+}
+
+.teamPreviewCard.teamA {
+    border-color: var(--team-a-primary);
+    background: var(--team-a-bg);
+}
+
+.teamPreviewCard.teamB {
+    border-color: var(--team-b-primary);
+    background: var(--team-b-bg);
+}
+
+.teamPreviewTitle {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.teamCrown {
+    font-size: var(--font-size-lg);
+}
+
+.teamPlayerList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.teamPlayer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    animation: slideUp var(--transition-fast) forwards;
+}
+
+.captainBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: var(--color-accent);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: white;
+}
+
+.teamCount {
+    margin-top: var(--space-md);
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.backButton,
+.proceedButton {
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.backButton {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+}
+
+.backButton:hover:not(:disabled) {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.backButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.proceedButton {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    color: white;
+    box-shadow: var(--shadow-glow);
+    animation: glowPulse 2s infinite;
+}
+
+.proceedButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .mainContent {
+        grid-template-columns: 1fr;
+    }
+
+    .teamsPreview {
+        flex-direction: row;
+    }
+
+    .teamPreviewCard {
+        flex: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    .title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .turnIndicator {
+        flex-direction: row;
+        gap: var(--space-sm);
+    }
+
+    .turnCard {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .turnCaptain {
+        font-size: var(--font-size-sm);
+    }
+
+    .teamsPreview {
+        flex-direction: column;
+    }
+
+    .pairsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .chit {
+        width: 90px;
+        height: 120px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .backButton,
+    .proceedButton {
+        width: 100%;
+        text-align: center;
+    }
+}

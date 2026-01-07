@@ -1,0 +1,298 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: 900px;
+    margin: 0 auto;
+    animation: slideUp var(--transition-slow) forwards;
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+}
+
+.captainSelection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.captainSlot {
+    flex: 1;
+    min-width: 260px;
+    max-width: 340px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
+    transition: all var(--transition-normal);
+}
+
+.captainSlot.teamA {
+    border-color: var(--team-a-primary);
+    background: var(--team-a-bg);
+}
+
+.captainSlot.teamB {
+    border-color: var(--team-b-primary);
+    background: var(--team-b-bg);
+}
+
+.captainSlot.filled {
+    box-shadow: var(--shadow-lg);
+}
+
+.captainSlot.teamA.filled {
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.captainSlot.teamB.filled {
+    box-shadow: var(--shadow-glow-red);
+}
+
+.slotHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.teamLabel {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.teamA .teamLabel {
+    color: var(--team-a-secondary);
+}
+
+.teamB .teamLabel {
+    color: var(--team-b-secondary);
+}
+
+.clearBtn {
+    padding: var(--space-xs);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: var(--font-size-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.clearBtn:hover {
+    color: var(--team-b-primary);
+    transform: scale(1.1);
+}
+
+.slotContent {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.emptySlot {
+    padding: var(--space-xl);
+    border: 2px dashed var(--glass-border);
+    border-radius: var(--radius-lg);
+    color: var(--text-muted);
+    font-size: var(--font-size-md);
+    width: 100%;
+    text-align: center;
+}
+
+.captainCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    animation: scaleIn var(--transition-normal) forwards;
+}
+
+.captainEmoji {
+    font-size: 3rem;
+    animation: bounce 2s infinite;
+}
+
+.captainName {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.vsIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-lg);
+    font-weight: 800;
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.playersSection {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+}
+
+.sectionTitle {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-lg);
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.playerGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: center;
+}
+
+.playerChip {
+    padding: var(--space-sm) var(--space-lg);
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.playerChip:hover {
+    border-color: var(--color-primary);
+    background: rgba(16, 185, 129, 0.1);
+    transform: translateY(-2px);
+}
+
+.playerChip.selectedA {
+    border-color: var(--team-a-primary);
+    background: var(--team-a-bg);
+    color: var(--team-a-secondary);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.playerChip.selectedB {
+    border-color: var(--team-b-primary);
+    background: var(--team-b-bg);
+    color: var(--team-b-secondary);
+    box-shadow: var(--shadow-glow-red);
+}
+
+.crownIcon {
+    font-size: var(--font-size-sm);
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.backButton,
+.proceedButton {
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.backButton {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+}
+
+.backButton:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.proceedButton {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.proceedButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+}
+
+.proceedButton:disabled {
+    background: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    .title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .captainSelection {
+        flex-direction: column;
+    }
+
+    .captainSlot {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .vsIndicator {
+        width: 50px;
+        height: 50px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .backButton,
+    .proceedButton {
+        width: 100%;
+        text-align: center;
+    }
+}

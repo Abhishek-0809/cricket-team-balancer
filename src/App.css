@@ -1,0 +1,151 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.logoIcon {
+  font-size: 1.75rem;
+}
+
+.logoText {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stepDot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--glass-border);
+  transition: all var(--transition-normal);
+}
+
+.stepDot.active {
+  background: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary);
+}
+
+.stepDot.completed {
+  background: var(--color-primary-dark);
+}
+
+.stepLine {
+  width: 20px;
+  height: 2px;
+  background: var(--glass-border);
+}
+
+.stepLine.completed {
+  background: var(--color-primary-dark);
+}
+
+.stepLabel {
+  display: none;
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+.mainContent {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Footer */
+.footer {
+  padding: var(--space-md) var(--space-xl);
+  background: var(--glass-bg);
+  border-top: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.footerText {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .header {
+    padding: var(--space-md);
+  }
+
+  .headerContent {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .logo {
+    justify-content: center;
+  }
+
+  .stepper {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .main {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stepLabel {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+  }
+
+  .stepItem.active .stepLabel {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}

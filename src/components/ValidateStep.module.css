@@ -1,0 +1,315 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: 800px;
+    margin: 0 auto;
+    animation: slideUp var(--transition-slow) forwards;
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+}
+
+.subtitle strong {
+    color: var(--color-primary);
+}
+
+.stats {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-md) var(--space-xl);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    min-width: 100px;
+}
+
+.stat.statSuccess {
+    border-color: var(--color-primary);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.stat.statError {
+    border-color: var(--team-b-primary);
+    background: rgba(244, 63, 94, 0.1);
+}
+
+.statValue {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.statLabel {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.warnings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.warning {
+    padding: var(--space-md);
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    color: var(--color-accent-light);
+    font-size: var(--font-size-sm);
+}
+
+.playerList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-md);
+    max-height: 400px;
+    overflow-y: auto;
+    padding: var(--space-sm);
+}
+
+.playerCard {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+}
+
+.playerCard:hover {
+    border-color: var(--color-primary);
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.playerCard.duplicate {
+    border-color: var(--team-b-primary);
+    background: rgba(244, 63, 94, 0.1);
+}
+
+.playerNumber {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+}
+
+.playerName {
+    flex: 1;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: var(--font-size-md);
+}
+
+.playerActions {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.editBtn,
+.removeBtn {
+    padding: var(--space-xs) var(--space-sm);
+    background: transparent;
+    border: none;
+    font-size: var(--font-size-md);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all var(--transition-fast);
+}
+
+.editBtn:hover,
+.removeBtn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.editForm {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.editInput {
+    flex: 1;
+    min-width: 120px;
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+    outline: none;
+}
+
+.editError {
+    font-size: var(--font-size-xs);
+    color: var(--team-b-primary);
+    width: 100%;
+}
+
+.editActions {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.saveBtn,
+.cancelBtn {
+    padding: var(--space-xs) var(--space-sm);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.saveBtn {
+    background: var(--color-primary);
+    color: white;
+}
+
+.cancelBtn {
+    background: var(--text-muted);
+    color: white;
+}
+
+.saveBtn:hover,
+.cancelBtn:hover {
+    transform: scale(1.05);
+}
+
+.addButton {
+    align-self: center;
+    padding: var(--space-md) var(--space-xl);
+    background: transparent;
+    border: 2px dashed var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.addButton:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.backButton,
+.proceedButton {
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.backButton {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+}
+
+.backButton:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.proceedButton {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border: none;
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.proceedButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+}
+
+.proceedButton:disabled {
+    background: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    .title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .stats {
+        flex-direction: row;
+    }
+
+    .stat {
+        flex: 1;
+        min-width: 80px;
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .playerList {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .backButton,
+    .proceedButton {
+        width: 100%;
+        text-align: center;
+    }
+}
