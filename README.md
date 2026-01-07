@@ -1,73 +1,64 @@
-# React + TypeScript + Vite
+# Cricket Team Balancer 🏏
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser-based tool to create fair cricket teams using manual player pairing and a chit-based selection system, designed for turf matches with no backend or database.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🎯 Purpose
 
-## React Compiler
+When playing turf cricket, teams often become one-sided due to biased or unbalanced picking.  
+This tool solves that problem by enforcing fairness while keeping the excitement of real-life team selection.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧠 How It Works
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Upload a CSV file containing player names
+2. Player names are normalized (uppercase, no duplicates)
+3. Manually create pairs of players with similar playing strength
+4. Select two captains
+5. Toss to decide who picks first
+6. Captains alternately pick **face-down chits**
+7. Each pair has **two chits**, one for each player
+8. Picking a chit assigns:
+   - The revealed player to the picking captain
+   - The paired player to the other team
+9. Final toss decides batting or bowling
+10. Teams are displayed clearly and fairly
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🎴 Key Feature: Chit-Based Selection
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Captains never see player names upfront
+- Each pair produces two face-down chits
+- Names are randomly assigned to chits
+- Captains choose a chit, not a player
+- Ensures fairness with real decision-making fun
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚫 What This Tool Does NOT Use
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- No backend
+- No database
+- No user accounts
+- No player strength numbers
+- No external services
+
+Everything runs entirely in the browser.
+
+---
+
+## ✅ Ideal For
+
+- Turf cricket matches
+- Regular friend groups
+- Fair and unbiased team creation
+- Mobile and desktop usage
+
+---
+
+## 📜 License
+
+MIT License — free to use, modify, and distribute.
